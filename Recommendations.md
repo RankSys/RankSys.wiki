@@ -10,7 +10,7 @@ public class Recommendation<U, I> {
 Recommendations can be conveniently stored in files for later access of metrics that evaluate their accuracy, novelty or diversity. For that purpose, we include a `RecommendationFormat` interface, the implementations of which specify the format in which recommendations are written in and read from files:
 ~~~
 public interface RecommendationFormat<U, I> {
-    ...
+    //...
     public Writer<U, I> getWriter(OutputStream out) throws IOException;
     public interface Writer<U, I> extends Closeable {
         public void write(Recommendation<U, I> recommendation) throws
