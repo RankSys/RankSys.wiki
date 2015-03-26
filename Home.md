@@ -3,4 +3,4 @@
 Welcome to the RankSys wiki!
 
 Table of contents:
-* [[References]]
+1. [[References]]
