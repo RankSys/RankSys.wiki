@@ -30,7 +30,7 @@ As it can be observed, the `RecommendationFormat` interface is in turn composed 
 
 ### Recommendation Algorithms
 
-The module RankSys-recommenders contains the code in the framework that generates recommendation lists. It is, in turn, composed of three modules:
+Three modules contain the code in the framework that generates recommendation lists:
 * RankSys-rec: base interfaces and classes required by the implementations of specific recommendation algorithms.
 * RankSys-nn: implementations of memory-based nearest-neighbors algorithms.
 * RankSys-mf: implementations of matrix factorization and other latent factors algorithms.
