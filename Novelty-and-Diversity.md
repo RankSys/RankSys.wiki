@@ -1,4 +1,4 @@
-The module RankSys-noveltydiversity contains the implementation of an array of novelty and diversity metrics and re-ranking strategies. This module is in turn structured in three sub-modules:
+Three modules contain the implementations of an array of novelty and diversity metrics and re-ranking strategies:
 * RankSys-novdiv: common resources for novelty and diversity metrics and enhancement techniques.
 * RankSys-diversity: diversity metrics and enhancement techniques.
 * RankSys-novelty: novelty metrics and enhancement techniques.
