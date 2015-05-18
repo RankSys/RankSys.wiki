@@ -8,7 +8,7 @@ public interface UserIndex<U> {
     public Stream<U> getAllUsers();
 }
 ~~~
-Analogous interfaces have been defined for the sets of items (`ItemIndex`) and features (`FeatureIndex`). These interfaces are extendend with their respective [[`fast`|Performance and Efficiency]] versions in the RankSys-fast module (`Fast(User|Item|Feature)Index`). In particular, the effective implementations of these index-like interfaces directly implement the [[`fast`|Performance and Efficiency]] interface as well (`SimpleFast(User|Item|Feature)Index`). Conveniently, many other interfaces and classes may extend these index-like interfaces (actually, encapsulate `SimpleFast(User|Item|Feature)Index`) for easily accessing the entities.
+Analogous interfaces have been defined for the sets of items (`ItemIndex`) and features (`FeatureIndex`). These interfaces are extendend with their respective [["fast"|Performance and Efficiency]] versions in the RankSys-fast module (`Fast(User|Item|Feature)Index`). In particular, the effective implementations of these index-like interfaces directly implement the [["fast"|Performance and Efficiency]] interface as well (`SimpleFast(User|Item|Feature)Index`). Conveniently, many other interfaces and classes may extend these index-like interfaces (actually, encapsulate `SimpleFast(User|Item|Feature)Index`) for easily accessing the entities.
 
 The preferece data from users to items, which is the main information used in collaborative filtering algorithms, is handled by means of classes implementing the interface `PreferenceData`, which extends the `UserIndex` and `ItemIndex` interfaces and adds methods to access the information regarding the interactions between users and items:
 ~~~
@@ -34,7 +34,7 @@ public class IdPref<T, O> {
     //...
 }
 ~~~
-where `id` is a user or item, `v` is a numerical value expressing the degree of the preference (rating, play count, etc.) and `o` encodes other generic information about the preference (timestamps, context, etc.). Implementations of `PreferenceData` can be backed by in-memory structures or by a database. Since v0.1, we provide a simple `SimplePreferenceData` class that implements this interface by simply storing the user-item pairs in two different hash tables indexed by user and item, respectively. Since v0.2, we extend this interface with its [[`fast`|Performance and Efficiency]] version `FastPreferenceData`, which is implemented by the `SimpleFastPreferenceData` class.
+where `id` is a user or item, `v` is a numerical value expressing the degree of the preference (rating, play count, etc.) and `o` encodes other generic information about the preference (timestamps, context, etc.). Implementations of `PreferenceData` can be backed by in-memory structures or by a database. Since v0.1, we provide a simple `SimplePreferenceData` class that implements this interface by simply storing the user-item pairs in two different hash tables indexed by user and item, respectively. Since v0.2, we extend this interface with its [["fast"|Performance and Efficiency]] version `FastPreferenceData`, which is implemented by the `SimpleFastPreferenceData` class.
 
 The information about item features, which can be used by content-based recommendation algorithms or our novelty and diversity metrics and re-ranking techniques, is managed in our framework by an interface `FeatureData` similar to `PreferenceData`, which is defined as follows:
 ~~~
@@ -50,6 +50,6 @@ public interface FeatureData<I, F, V> extends ItemIndex<I>,
     int numItems(F f);
 }
 ~~~
-Analogously to the user-item data, we provide since v0.1 a hash table-backed implementation of this interface in the class `SimpleFeatureData`, a [[`fast`|Performance and Efficiency]] interface `FastFeatureData` extending `FeatureData` and its implementation in the `SimpleFastFeatureData` class.
+Analogously to the user-item data, we provide since v0.1 a hash table-backed implementation of this interface in the class `SimpleFeatureData`, a [["fast"|Performance and Efficiency]] interface `FastFeatureData` extending `FeatureData` and its implementation in the `SimpleFastFeatureData` class.
 
 
