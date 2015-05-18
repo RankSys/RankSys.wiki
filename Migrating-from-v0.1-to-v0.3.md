@@ -1,7 +1,7 @@
 Main changes from v0.1 to v0.3. Many things have been added, mainly:
 - RankSys-fast: fast sub-classes/interfaces of core components.
-- RankSys-noveltydiversity: more metrics and diversification algorithms under a new hierarchy of modules and packages replacing the old RankSys-diversity module.
-- RankSys-recommenders: collaborative filtering recommendation algorithms! No need to use other frameworks anymore ;-)
+- RankSys-novdiv, RankSys-novelty, RankSys-diversity: more metrics and diversification algorithms under a new structure of modules and packages replacing the old RankSys-diversity module.
+- RankSys-rec, RankSys-nn, RankSys-mf: collaborative filtering recommendation algorithms! No need to use other frameworks anymore ;-)
 
 
 Some things have changes from v0.1 as well. If you have code that depends on that version, you can make the transition to v0.3 tanking into account the following changes:
