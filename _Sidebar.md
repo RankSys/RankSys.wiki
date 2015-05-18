@@ -1,5 +1,7 @@
 1. [[References]]
+1. [[Migrating from v0.1 to v0.2]]
 1. [[Input Data]]
+1. [[Performance and Efficiency]]
 1. [[Recommendations]]
 1. [[Metrics]]
 1. [[Novelty and Diversity]]

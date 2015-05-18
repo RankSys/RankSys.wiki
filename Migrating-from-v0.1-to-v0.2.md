@@ -15,6 +15,6 @@ Some things have changes from v0.1 as well. If you have code that depends on tha
  * IdPref replaces IdObject when returning preference data in PreferenceData.
  * numUsers() returns the total number of users, numUsersWithPreferences() only those with preferences. Item for numItems().
  * getAllUsers() returns a stream with all the users, getUsersWithPreferences() only the users with preferences. Idem for getAllItems().
-* DoubleParser class to parse without unboxing
+* DoubleParser class to parse without boxing/unboxing.
 
 Did I miss anything important? Please share!

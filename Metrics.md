@@ -7,7 +7,8 @@ public interface RecommendationMetric<U, I> {
     public double evaluate(Recommendation<U, I> recommendation);
 }
 ~~~
-This simple interface provides a numerical value for each recommendation. Its implementations are expected to be immutable, i.e. calculating the result of a recommendation does not change the internal state of the instance of the class. This allows instances of `RecommendationMetric` to be called concurrently. As examples, we include in RankSys-metrics implementations of two widely used accuracy metrics for ranking tasks, namely precision and nDCG, which are implemented in the classes `Precision` and `NDCG`, respectively.
+This simple interface provides a numerical value for each recommendation. Its implementations are expected to be immutable, i.e. calculating the result of a recommendation does not change the internal state of the instance of the class. This allows instances of `RecommendationMetric` to be called concurrently. As examples, we include in RankSys-metrics implementations of three widely used accuracy metrics for ranking tasks, namely precision, average precision and nDCG, which are implemented in the classes `Precision`, `AveragePrecision` and `NDCG`, respectively.
+
 System-side metrics have to implement the following, mutable `SystemMetric` interface:
 ~~~
 public interface SystemMetric<U, I> {
@@ -29,14 +30,14 @@ Implementations of this interface can be plugged into metrics to consider differ
 The relevance model considers the perception of the users about the relevance of the recommended items. It is defined in the abstract class `RelevanceModel`, which extends an auxiliary `PersonalizableModel` class that allows the caching of the resulting user relevance models:
 ~~~
 public abstract class RelevanceModel<U, I> extends
- PersonalizableModel<U> {
+ UserModel<U> {
     //...
     protected abstract UserRelevanceModel<U, I> get(U user);
     //...
-    public interface UserRelevanceModel<U, I> extends UserModel<U> {
+    public interface UserRelevanceModel<U, I> extends Model<U> {
         public boolean isRelevant(I item);
         public double gain(I item);
     }
 }
 ~~~
-As it can be observed, the abstract class `RelevanceModel` defines an interface `UserRelevanceModel` that has two methods to determine whether an item is found relevant to a user and the gain that is obtained when recommending it. An extension to this interface is defined in `IdealRelevanceModel` to retrieve the set of all items that the user finds relevant, which is useful in metrics that are normalized by the maximum possible score, such as nDCG. We include in this module two instantiable relevance models: `NoRelevanceModel` to ignore the relevance of items and `BinRelevanceModel` which applies a threshold on a test partition of the user-item interaction data to determine the relevance of the recommended items. Some of the metrics provided in this module or the novelty and diversity metrics in RankSys-diversity may define their own relevance models depending on the definition of the metric they are implementing.
+As it can be observed, the abstract class `RelevanceModel` defines an interface `UserRelevanceModel` that has two methods to determine whether an item is found relevant to a user and the gain that is obtained when recommending it. An extension to this interface is defined in `IdealRelevanceModel` to retrieve the set of all items that the user finds relevant, which is useful in metrics that are normalized by the maximum possible score, such as nDCG. We include in this module three instantiable relevance models: `NoRelevanceModel` to ignore the relevance of items, `BinaryRelevanceModel` which applies a threshold on a test partition of the user-item interaction data to determine the relevance of the recommended items and `BackgroundBinaryRelevanceModel`, which is an extension of the previous allowing a fixed background relevance score for user-item pairs that do not appear in the test partition. Some of the metrics provided in this module or the novelty and diversity metrics in RankSys-diversity define their own custom relevance models depending on the definition of the metric they are implementing.
