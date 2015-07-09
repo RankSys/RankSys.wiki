@@ -1,1 +1,1 @@
-* Jacek Wasilewski (@jacekwasilewski): recall metric (https://github.com/ir-uam/RankSys/pull/1), re-ranking examples (https://github.com/ir-uam/RankSys/pull/7), support for new intent models (https://github.com/ir-uam/RankSys/pull/8).
+* Jacek Wasilewski (@jacekwasilewski): recall metric (https://github.com/ir-uam/RankSys/pull/1), re-ranking examples (https://github.com/ir-uam/RankSys/pull/7), support for new intent models (https://github.com/ir-uam/RankSys/pull/8), non-cached user models (https://github.com/ir-uam/RankSys/pull/9).
