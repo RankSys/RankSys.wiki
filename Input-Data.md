@@ -12,7 +12,7 @@ Analogous interfaces have been defined for the sets of items (`ItemIndex`) and f
 
 The preferece data from users to items, which is the main information used in collaborative filtering algorithms, is handled by means of classes implementing the interface `PreferenceData`, which extends the `UserIndex` and `ItemIndex` interfaces and adds methods to access the information regarding the interactions between users and items:
 ~~~
-public interface RecommenderData<U, I, V> extends UserIndex<U>,
+public interface PreferenceData<U, I> extends UserIndex<U>,
  ItemIndex<I> {
     public int numUsersWithPreferences();
     public int numItemsWithPreferences();
@@ -21,20 +21,19 @@ public interface RecommenderData<U, I, V> extends UserIndex<U>,
     public int numPreferences();
     public Stream<U> getUsersWithPreferences();
     public Stream<I> getItemsWithPreferences();
-    public Stream<IdPref<I, V>> getUserPreferences(U u);
-    public Stream<IdPref<U, V>> getItemPreferences(I i);
+    public Stream<IdPref<I>> getUserPreferences(U u);
+    public Stream<IdPref<U>> getItemPreferences(I i);
 }
 ~~~
 The `IdPref` class, returned by the `get(User|Item)Preferences` methods, looks like this:
 ~~~
-public class IdPref<T, O> {
+public class IdPref<T> {
     public final T id;
     public final double v;
-    public final O o;
     //...
 }
 ~~~
-where `id` is a user or item, `v` is a numerical value expressing the degree of the preference (rating, play count, etc.) and `o` encodes other generic information about the preference (timestamps, context, etc.). Implementations of `PreferenceData` can be backed by in-memory structures or by a database. Since v0.1, we provide a simple `SimplePreferenceData` class that implements this interface by simply storing the user-item pairs in two different hash tables indexed by user and item, respectively. Since v0.3, we extend this interface with its [["fast"|Performance and Efficiency]] version `FastPreferenceData`, which is implemented by the `SimpleFastPreferenceData` class.
+where `id` is a user or item, `v` is a numerical value expressing the degree of the preference (rating, play count, etc.). Implementations of `PreferenceData` can be backed by in-memory structures or by a database. Since v0.1, we provide a simple `SimplePreferenceData` class that implements this interface by simply storing the user-item pairs in two different hash tables indexed by user and item, respectively. Since v0.3, we extend this interface with its [["fast"|Performance and Efficiency]] version `FastPreferenceData`, which is implemented by the `SimpleFastPreferenceData` class. Since v0.4, we provide implementations of `FastPreferenceData` for rating and binary data that utilise state-of-the-art compression techniques, see [[Compression]] for more information.
 
 The information about item features, which can be used by content-based recommendation algorithms or our novelty and diversity metrics and re-ranking techniques, is managed in our framework by an interface `FeatureData` similar to `PreferenceData`, which is defined as follows:
 ~~~
@@ -44,8 +43,8 @@ public interface FeatureData<I, F, V> extends ItemIndex<I>,
     int numFeaturesWithItems();
     Stream<I> getItemsWithFeatures();
     Stream<F> getFeaturesWithItems();
-    Stream<IdValuePair<I, V>> getFeatureItems(final F f);
-    Stream<IdValuePair<F, V>> getItemFeatures(final I i);
+    Stream<IdObjectPair<I, V>> getFeatureItems(final F f);
+    Stream<IdObjectPair<F, V>> getItemFeatures(final I i);
     int numFeatures(I i);
     int numItems(F f);
 }

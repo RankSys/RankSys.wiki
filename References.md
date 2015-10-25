@@ -1,5 +1,6 @@
 If you publish research that uses RankSys, please cite the papers in the following list that best match the parts of the framework that you used:
  * P. Castells, N. Hurley and S. Vargas. Novelty and Diversity in Recommender Systems. In Ricci, F., Rokach, L., and Shapira, B., editors, Recommender Systems Handbook 2nd Edition. Springer US. In press.
+ * S. Vargas, C. Macdonald, I. Ounis. Analysing Compression Techniques for In-Memory Collaborative Filtering. Poster proceedings of the 9th ACM Conference on Recommender Systems (RecSys 2015). Vienna, Austria, September 2015.
  * S. Vargas. Novelty and Diversity Evaluation and Enhancement in Recommender Systems. PhD Thesis. Universidad Autónoma de Madrid, Spain, February 2015.
  * S. Vargas, L. Baltrunas, A. Karatzoglou, P. Castells. Coverage, Redundancy and Size-Awareness in Genre Diversity for Recommender Systems. 8th ACM Conference on Recommender Systems (RecSys 2014). Foster City, CA, USA, October 2014, pp. 209-216.
  * S. Vargas, P. Castells. Improving Sales Diversity By Recommending Users to Items. 8th ACM Conference on Recommender Systems (RecSys 2014). Foster City, CA, USA, October 2014, pp. 145-152.

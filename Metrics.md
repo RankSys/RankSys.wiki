@@ -7,7 +7,7 @@ public interface RecommendationMetric<U, I> {
     public double evaluate(Recommendation<U, I> recommendation);
 }
 ~~~
-This simple interface provides a numerical value for each recommendation. Its implementations are expected to be immutable, i.e. calculating the result of a recommendation does not change the internal state of the instance of the class. This allows instances of `RecommendationMetric` to be called concurrently. As examples, we include in RankSys-metrics implementations of three widely used accuracy metrics for ranking tasks, namely precision, average precision and nDCG, which are implemented in the classes `Precision`, `AveragePrecision` and `NDCG`, respectively.
+This simple interface provides a numerical value for each recommendation. Its implementations are expected to be immutable, i.e. calculating the result of a recommendation does not change the internal state of the instance of the class. This allows instances of `RecommendationMetric` to be called concurrently. As examples, we include in RankSys-metrics implementations of five widely used accuracy metrics for ranking tasks, namely precision, recall, average precision, reciprocal rank and nDCG, which are implemented in the classes `Precision`, `Recall`, `AveragePrecision`, `ReciprocalRank` and `NDCG`, respectively.
 
 System-side metrics have to implement the following, mutable `SystemMetric` interface:
 ~~~

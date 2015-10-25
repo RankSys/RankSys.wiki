@@ -24,10 +24,10 @@ As a direct instantiable implementation of this `PermutationReranker`, we includ
 The unified framework for novelty and diversity defined in (Vargas and Castells 2011, Vargas 2015 - Chapter 4) is implemented in package `es.uam.eps.ir.ranksys.novdiv.itemnovelty` of the RankSys-novdiv module. This package includes a generic `ItemNovelty` interface for personalized novelty models, which is the base for the abstract `ItemNoveltyMetric` class for metrics and the abstract `ItemNoveltyReranker` class for direct re-ranking strategies:
 ~~~
 public abstract class ItemNovelty<U, I> extends
- PersonalizableModel<U> {
+ UserModel<U> {
     ...
     public UserItemNoveltyModel<U, I> getUserModel(U u) {...}
-    public interface UserItemNoveltyModel<U, I> extends UserModel<U> {
+    public interface UserItemNoveltyModel<U, I> extends Model<U> {
         public double novelty(I i);
     }
 }
@@ -51,7 +51,7 @@ We include an abstract class `FeatureItemDistanceModel` that takes a `FeatureDat
 
 ### Intent-Aware Diversity
 
-Our adaptation of the Intent-Aware metrics and diversification techniques in (Vargas et. al 2011, Vargas 2015 - Chapter 5) is contained in the package `es.uam.eps.ir.ranksys.diversity.intentaware`. The basis of this package is the `IntentModel` class, which represents the concept of user aspect space when it is defined by item features in the user profile. This `IntentModel` is then used in the implementations of the metrics ERR-IA (Agrawal et al. 2009) and &alpha;-nDCG (Clarke et al. 2008) and the xQuAD diversification method (Santos et al. 2010) provided in this package.
+Our adaptation of the Intent-Aware metrics and diversification techniques in (Vargas et. al 2011, Vargas 2015 - Chapter 5) is contained in the package `es.uam.eps.ir.ranksys.diversity.intentaware`. The basis of this package is the `IntentModel` abstract class, which represents the concept of user aspect spaces. `FeatureIntentModel` extends the latter by assuming that this user aspect space is defined by item features in the user profile. `IntentModel` and sub-classes are then used in the implementations of the metrics ERR-IA (Agrawal et al. 2009) and &alpha;-nDCG (Clarke et al. 2008) and the xQuAD diversification method (Santos et al. 2010) provided in this package.
 
 ### Sales Diversity
 
