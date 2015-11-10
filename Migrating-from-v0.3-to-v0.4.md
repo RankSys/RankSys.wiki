@@ -1,7 +1,10 @@
-Main changes from v0.3 to v0.4. Many things have been added, mainly:
+Main changes from v0.3 to v0.4:
+- Change of license, from GPL3 to MPL2.
 - RankSys-compression: state-of-the-art compression techniques for PreferenceData implementations.
+- The groupId of RankSys changes to org.ranksys.
+- From v0.4 onwards, new code will be added under the org.ranksys package systems.
 
-Some things have changed from v0.3 as well. If you have code that depends on that version, you can make the transition to v0.4 taking into account the following changes:
+Other significant changes:
 - IdPref, PreferenceData and derivatives do not keep anymore "other information" O for user-item preferences. Extend this interface in case you need this.
 - Stats can be resetted for re-usability.
 - Added IntParser, string parser to primitive int, with a default "dip" parser.
@@ -19,5 +22,7 @@ Some things have changed from v0.3 as well. If you have code that depends on tha
 - Caching disabled by default in user-models in the examples (thanks to @jacekwasilewski).
 - More examples of re-rankers (by @jacekwasilewski).
 - Updated version of fastutil from 6.6.3 to 7.0.6.
+
+Minor changes can be seen in the commits between v0.3 and v0.4.
 
 Did I miss anything important? Please share!
