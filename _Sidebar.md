@@ -1,6 +1,5 @@
 1. [[References]]
-1. [[Migrating from v0.1 to v0.3]]
-1. [[Migrating from v0.3 to v0.4]]
+1. [[Changelog]]
 1. [[Input Data]]
 1. [[Performance and Efficiency]]
 1. [[Recommendations]]

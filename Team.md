@@ -1,5 +1,5 @@
 Authors:
- * [Saúl Vargas](http://www.saulvargas.es), [University of Glasgow](http://www.gla.ac.uk/)
+ * [Saúl Vargas](http://www.saulvargas.es), [Mendeley](http://mendeley.com/)
  * [Pablo Castells](http://ir.ii.uam.es/castells/), [UAM](http://www.uam.es/)
 
 Contributors:
