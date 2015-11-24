@@ -1,3 +1,7 @@
+## v0.4.2
+
+* Added the RankSys-lda module, state-of-the-art LDA for collaborative filtering.
+
 ## v0.4.1
 
 * Added DitheringReranker.

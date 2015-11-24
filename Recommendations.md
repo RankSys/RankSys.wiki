@@ -85,3 +85,7 @@ Currently, we provide three different matrix factorization algorithms which impl
 * `HKVFactorizer`, the implicit matrix factorization by Hu et al. 2008.
 * `PZTFactorizer`, a more efficient, less accurate variant of the previous by Pilászy et al. 2010.
 * `PLSAFactorizer`, the probabilistic Latent Semantic Analysis of Hofmann 2004.
+
+### Latent Dirichlet Allocation
+
+The module RankSys-lda provides a state-of-the-art implementation of LDA (Blei et al. 2003) by wrapping the ParallelTopicModelling in [Mallet](http://mallet.cs.umass.edu/). This is a multi-threaded, efficient implementation. An example of its usage is provided in the class RecommenderExample in module RankSys-examples.
