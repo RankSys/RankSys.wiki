@@ -1,3 +1,16 @@
+## v0.4.3
+
+* Fixed a bug in RatingCODECPreferenceData.
+* Solved issues and pull requests: #13, #14, #15 and #16.
+ * More probabilities in IntentModel.
+ * Fixed AverageRecommendationMetric.
+* LDA-based CF recommender, wrapping Mallet's ParallelTopicModel.
+* Added LDA recommender in RecommenderExample
+* Added CPR diversity metric and PM re-ranking.
+* Added K-call metric.
+
+- Jitpack status badge
+
 ## v0.4.2
 
 * Added the RankSys-lda module, state-of-the-art LDA for collaborative filtering.
