@@ -86,6 +86,10 @@ Currently, we provide three different matrix factorization algorithms which impl
 * `PZTFactorizer`, a more efficient, less accurate variant of the previous by Pilászy et al. 2010.
 * `PLSAFactorizer`, the probabilistic Latent Semantic Analysis of Hofmann 2004.
 
-### Latent Dirichlet Allocation
+#### Factorisation Machines
+
+Factorisation machines (FMs, based on the work of Rendle (TIST 2012)) are a generalisation of matrix factorisation that allow more than just user and items to be factorised. They have been successfully used in context-aware and tag recommendation tasks. At the moment we support two types of FMs, one that minimises a BPR-like error function and another one a RMSE for one class CF (similar to what the HKV and PZT factorisers do). This uses [JavaFM](https://github.com/RankSys/JavaFM), a Java 8 FM library developed by us that can be used independently of RankSys. The RankSys-specific code for this is located in the RankSys-fm module, and there are two examples of its usage in the example in RankSys-examples.
+
+#### Latent Dirichlet Allocation
 
 The module RankSys-lda provides a state-of-the-art implementation of LDA (Blei et al. 2003) by wrapping the ParallelTopicModelling in [Mallet](http://mallet.cs.umass.edu/). This is a multi-threaded, efficient implementation. An example of its usage is provided in the class RecommenderExample in module RankSys-examples.
