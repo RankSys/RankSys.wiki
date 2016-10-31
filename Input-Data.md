@@ -10,7 +10,7 @@ public interface UserIndex<U> {
 ~~~
 Analogous interfaces have been defined for the sets of items (`ItemIndex`) and features (`FeatureIndex`). These interfaces are extendend with their respective [["fast"|Performance and Efficiency]] versions in the RankSys-fast module (`Fast(User|Item|Feature)Index`). In particular, the effective implementations of these index-like interfaces directly implement the [["fast"|Performance and Efficiency]] interface as well (`SimpleFast(User|Item|Feature)Index`). Conveniently, many other interfaces and classes may extend these index-like interfaces (actually, encapsulate `SimpleFast(User|Item|Feature)Index`) for easily accessing the entities.
 
-The preferece data from users to items, which is the main information used in collaborative filtering algorithms, is handled by means of classes implementing the interface `PreferenceData`, which extends the `UserIndex` and `ItemIndex` interfaces and adds methods to access the information regarding the interactions between users and items:
+The preference data from users to items, which is the main information used in collaborative filtering algorithms, is handled by means of classes implementing the interface `PreferenceData`, which extends the `UserIndex` and `ItemIndex` interfaces and adds methods to access the information regarding the interactions between users and items:
 ~~~
 public interface PreferenceData<U, I> extends UserIndex<U>,
  ItemIndex<I> {
