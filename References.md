@@ -9,6 +9,7 @@ If you publish research that uses RankSys, please cite the papers in the followi
  * S. Vargas, P. Castells, D. Vallet. Explicit Relevance Models in Intent-Oriented Information Retrieval Diversification. 35th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2012). Portland, OR, USA, August 2012, pp. 75-84.
  * S. Vargas, P. Castells. Rank and Relevance in Novelty and Diversity Metrics for Recommender Systems. 5th ACM Conference on Recommender Systems (RecSys 2011). Chicago, Illinois, October 2011, pp. 109-116.
  * S. Vargas, P. Castells, D. Vallet. Intent-oriented Diversity in Recommender Systems. 34th international ACM SIGIR conference on Research and development in Information Retrieval (SIGIR 2011). Beijing, PR China, pp. 1211-1212.
+ * J. Wasilewski, N. Hurley. Intent-Aware Diversification Using a Constrained PLSA. In Proceedings of the 10th ACM Conference on Recommender Systems (RecSys '16). ACM, New York, NY, USA, 39-42. DOI: http://dx.doi.org/10.1145/2959100.2959177
  
 ##Compression techniques for collaborative filtering data:
  * S. Vargas, C. Macdonald, I. Ounis. Analysing Compression Techniques for In-Memory Collaborative Filtering. Poster proceedings of the 9th ACM Conference on Recommender Systems (RecSys 2015). Vienna, Austria, September 2015.
