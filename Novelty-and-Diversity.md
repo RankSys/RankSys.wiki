@@ -51,8 +51,13 @@ We include an abstract class `FeatureItemDistanceModel` that takes a `FeatureDat
 
 ### Intent-Aware Diversity
 
-Our adaptation of the Intent-Aware metrics and diversification techniques in (Vargas et. al 2011, Vargas 2015 - Chapter 5) is contained in the package `es.uam.eps.ir.ranksys.diversity.intentaware`. The basis of this package are the `IntentModel` and `AspectModel` abstract classes, which represent the concept of user intents and item aspects. `FeatureIntentModel` extends the first by assuming that user intents are defined by item features in the user profile. Two implementations of `AspectModel` are currently available: `ScoresAspectModel` and `ScoresRelevanceAspectModel`. `ScoresAspectModel ` transforms baseline scores into probabilities of items being selected, `ScoresRelevanceAspectModel` transforms baseline scores into probabilities of item being relevant.
-`IntentModel`, `AspectModel` and sub-classes are then used in the implementations of the metrics ERR-IA (Agrawal et al. 2009) and &alpha;-nDCG (Clarke et al. 2008) and the xQuAD diversification method (Santos et al. 2010) provided in this package. An extension of xQuAD method is available - `AlphaXQuAD` - where the impact of redundancy term can be controlled similarly as in the &alpha;-nDCG metric.
+Our adaptation of the Intent-Aware metrics and diversification techniques in (Vargas et. al 2011, Vargas 2015 - Chapter 5) is contained in the package `es.uam.eps.ir.ranksys.diversity.intentaware`. The basis of this package are the `IntentModel` and `AspectModel` abstract classes, which represent the concept of user intents and item aspects. 
+
+`FeatureIntentModel` class defines user intents based on user profile and item-feature associations. `ScoresAspectModel` and `ScoresRelevanceAspectModel` classes provide two implementations based on recommendation scores and item-features. `ScoresAspectModel ` transforms baseline scores into probabilities of items being selected, `ScoresRelevanceAspectModel` transforms baseline scores into probabilities of item being relevant, given a user is interested in a certain aspect.
+
+Another option for calculating intent and aspect models is to infer them from historical data. The PLSA (Hofmann 2004) algorithm learns abstract, latent aspects based on user-item interactions. c-PLSA (Wasilewski and Hurley 2016) follows the same idea but it constrains PLSA to use explicit aspects similarly as e.g. `FeatureIntentModel`. `PLSAIAFactorizationModelFactory` and `CPLSAIAFactorizationModelFactory` classes can be used to learn intent and aspect models. Current implementation learns probabilities of selecting items, not of items being relevant.
+
+Sub-classes of `IntentModel`, `AspectModel` are used in the implementations of the metrics ERR-IA (Agrawal et al. 2009) and &alpha;-nDCG (Clarke et al. 2008) and the xQuAD diversification method (Santos et al. 2010) provided in this package. An extension of xQuAD method is available - `AlphaXQuAD` - where the impact of redundancy term can be controlled similarly as in the &alpha;-nDCG metric.
 
 ### Sales Diversity
 
